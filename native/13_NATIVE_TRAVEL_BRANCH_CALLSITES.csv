@@ -1,0 +1,317 @@
+scope,target,address,file,line,argument,travel_inventory_relevant,evidence_level,note
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3236,Engine/Src/UnGame.cpp,1086,"appStrstr(URL.Map,"".unreal""); suffix-match -> 0x81d33c0 (Link/Server lookup); no-match -> 0x81d327c (Browse log)",是,反汇编推断,"URL.Map = FString data [URL+0x1c]/count [URL+0x20]; 常量 0x847a46a "".unreal"""
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d32ce,Engine/Src/UnGame.cpp,1109,test [URL+0x40] (Valid); 0 -> 0x81d32f1 InvalidUrl false; non-0 -> 0x81d3550 option checks,是,反汇编推断,Valid 位于 FURL 偏移 0x40（DWARF 实锤）
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3339,Engine/Src/UnGame.cpp,1113,"LocalizeError(""InvalidUrl"",""Engine"",0) -> Error; return false @0x81d3376",是,反汇编推断,"宽串 0x847a4ba ""InvalidUrl"" / 0x8454112 ""Engine""；目标 0x81d3376 收尾 ret"
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3440,Engine/Src/UnGame.cpp,1090,"GConfig vtable +0x14 GetStr(""Link"",""Server"",&local,URL.Map); true -> FURL ctor @0x81d3477; false -> 0x81d34b8 InvalidLink",是,反汇编推断,"GConfig=0x8598c44；串 0x84a6856 ""Link"" / 0x84a7594 ""Server"""
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d34fe,Engine/Src/UnGame.cpp,1099,"LocalizeError(""InvalidLink"",""Engine"",0) -> Error; return false",是,反汇编推断,"宽串 0x847a48c ""InvalidLink""；为 0x81d3444 失败分支目标（经 0x81d34b8）"
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3580,Engine/Src/UnGame.cpp,1121,"AbortToEntry 入口（HasOption(""failed""/""entry""/""disconnect"") 三处汇合；调用点见 FURL_HasOption scope）",是,反汇编推断,"UnGame.cpp:1121-1123；LocalizeError(""AbortToEntry"") + Logf(NAME_Log,0x2f8)"
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d35be,Engine/Src/UnGame.cpp,1122,GLevel=[this+0x110] !=0 && !=GEntry([this+0x114]) -> ResetLoaders@0x81d35e3; else skip to 0x81d35e8,是,反汇编推断,同一检查的 test/cmp 不重复计数；此处 0x81d35be 为代表地址
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d35f3,Engine/Src/UnGame.cpp,1124,engine vtable +0xf4 NotifyLevelChange(this),是,反汇编推断,vtable 0x847cca0；槽值 0x81d1470；vptr=符号+8，槽地址=符号+8+0xf4
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3642,Engine/Src/UnGame.cpp,1127,assert Client([this+0x30]) !=0 && Client->Client([+0x30]) >0; fail -> appFailAssert@0x81d3642; pass -> 0x81d364d,是,反汇编推断,串 0x84795f4/文件 0x8479568/line 0x467；代表 test @0x81d3629 不重复计
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3658,Engine/Src/UnGame.cpp,1128,"MatchViewportsToActors(Client, GLevel, URL)",是,反汇编推断,符号 0x81d24f0
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d366f,Engine/Src/UnGame.cpp,1130,[this+0x34]!=0 -> vtable+0xbc 取进度数据后 vtable+0x7c 调用（@0x81d3682）; 0 -> 0x81d3684,是,反汇编推断,先 call [edx+0xbc] @0x81d366f，返回值作 call esi @0x81d3682 的 this
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d36a7,Engine/Src/UnGame.cpp,1134,GPendingLevel=[this+0x118]; 0 -> 0x81d39c8 ConnectionFailed; non-0 -> 0x81d36ad return true,是,反汇编推断,failed 且 pending 非空返回 true
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d36b2,Engine/Src/UnGame.cpp,1143,return true：ebx=1; jmp 0x81d3380 收尾,是,反汇编推断,0x81d36b2/0x81d3f0d 同为 ebx=1 返回块；相邻 test 不重复计
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3708,Engine/Src/UnGame.cpp,1145,"HasOption(""pop""); true -> 0x81d3720 pop 分支; false -> 0x81d3976 restart",是,反汇编推断,"常量 0x847a5b8 ""pop"""
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3748,Engine/Src/UnGame.cpp,1149,pop 守卫：GLevel!=0 且 GetLevelInfo()[+0x3d0]>0；失败 -> 0x81d396c/0x81d3967 return false,是,反汇编推断,GetLevelInfo 0x81e0380；LevelInfo+0x3d0 为槽位数
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d37ad,Engine/Src/UnGame.cpp,1152,"appSprintf(""%s/Game%i.usa"", GSys path, LevelInfo[+0x3d0]-1)",是,反汇编推断,宽串 0x847a532；GSys=0x8598c34；后续 FURL ctor/pop→URL.copy-ctor 见相应 scope 行
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3826,Engine/Src/UnGame.cpp,1209,call FURL::IsLocalInternal()；真 -> 0x81d3833（本地 LoadMap）；假 -> 0x81d3a48,是,反汇编推断,唯一 IsLocalInternal 直接调用点；全 ELF IsLocalInternal 直接 call 共 1 处
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d38b9,Engine/Src/UnGame.cpp,1139,GPendingLevel=[this+0x118]; non-0 -> 0x81d36ad return true; 0 -> 0x81d38d1 Disconnected 报错,是,反汇编推断,disconnect 且 pending 非空返回 true
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d38e0,Engine/Src/UnGame.cpp,1140,"LocalizeError(""Disconnected"") + LocalizeError(""ConnectLost"") + Printf(""menu:error"")",是,反汇编推断,宽串 0x847a500 / 0x847a51a / 0x847a4ea；engine +0xbc @0x81d3952
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d39e7,Engine/Src/UnGame.cpp,1135,"failed 且 pending==0：LocalizeError(""ConnectionFailed"") + Printf(""menu:error"") + engine vtable +0xbc（@0x81d3a39）",是,反汇编推断,宽串 0x84797dc / 0x847a4ea；为 0x81d36a7 的 true 目标
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3a4b,Engine/Src/UnGame.cpp,1216,call FURL::IsInternal()（第 1 次）；真且 GIsClient!=0 -> 0x81d3a66 pending；否则 -> 0x81d3bbf,是,反汇编推断,IsInternal 直接 call 5 处之一
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3a52,Engine/Src/UnGame.cpp,1216,test eax（IsInternal 结果）；假 -> 0x81d3bbf；真且 test GIsClient -> 0x81d3a66,是,反汇编推断,同一检查与 0x81d3a4b 分属调用/测试，不重复计数
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3a9d,Engine/Src/UnGame.cpp,1221,旧 GPendingLevel!=0 -> engine vtable +0xe4 CancelPending(this),是,反汇编推断,line 1220-1221；提前清理旧 pending
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3b13,Engine/Src/UnGame.cpp,1223,"pending 构造后 mov ebx,[pending+0x3c](Driver)；test @0x81d3b16：非 0 -> 0x81d3b18 -> 0x81d3376 false（不销毁 pending）；0 -> 继续",是,反汇编推断,T20-02 实扫更正：判断的是 Driver 非空非 Error；Error FString data=[pending+0x9c]/count=[+0xa0] 仅用于文本
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3b8e,Engine/Src/UnGame.cpp,1225,"pending Error 为空但 GIsClient 路径失败后 engine vtable +0xbc(this, ""Networking Failed"", Error)",是,反汇编推断,仅当 Error.count==0 可达；实际由 0x81d3b16 条件筛选
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3baa,Engine/Src/UnGame.cpp,1226,GPendingLevel!=0 -> pending vtable +0x10(pending) 销毁；清 [this+0x118]=0 @0x81d3bba,是,反汇编推断,pending Error 为空才可达
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3bc2,Engine/Src/UnGame.cpp,1232,call FURL::IsInternal()（第 2 次）；假 -> 0x81d3f41 外部 URL；真 -> 0x81d3bf6 ServerOpen,是,反汇编推断,IsInternal 第 5 处直接 call
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3c05,Engine/Src/UnGame.cpp,1236,"LocalizeError(""ServerOpen"",""Engine"",0) -> Error，返回 false（0x81d3376）",是,反汇编推断,宽串 0x847a586；第二次 IsInternal 为真分支
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3c3e,Engine/Src/UnGame.cpp,1167,"GetOption(""load="","""")==0 -> 0x81d3823 IsLocalInternal; non-0 -> 0x81d3c44 load= 存档分支",是,反汇编推断,调用点 0x81d3c31 在 binary_native_FURL_GetOption scope 列出；本行只计分支
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3ca5,Engine/Src/UnGame.cpp,1175,"FString::Printf(""%s\\Save%i.usa?load"", GSys path, appAtoi(load=))",是,反汇编推断,宽串 0x8479800；appAtoi @0x81d3c6c
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3d42,Engine/Src/UnGame.cpp,1179,load= 分支：LoadMap 返回 eax==0 -> 0x81d3fda return false; non-0 -> URL=copy @0x81d3d51,是,反汇编推断,LoadMap vcall @0x81d3d3c 在 LoadMap callers scope 列出
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3da9,Engine/Src/UnGame.cpp,1189,"appSprintf(""%s\\Save%i%i.usa"", GSys path, slot, i) — 存档拷贝循环",是,反汇编推断,宽串 0x8479828；循环 0x81d3d70-0x81d3e2a
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3dd6,Engine/Src/UnGame.cpp,1190,"appSprintf(""%s\\Game%i.usa"", GSys path, slot+i) — 拷贝目标",是,反汇编推断,宽串 0x847a56a；GFileManager.Copy @0x81d3e0d（vptr+0x14）
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3e24,Engine/Src/UnGame.cpp,1184,"循环：cmp ebx,[LevelInfo+0x3d0]; jl -> 0x81d3d70；否则 -> 0x81d3e30 清理循环",是,反汇编推断,LevelInfo+0x3d0 = SaveGame 槽位数；与 0x81d3e2a 同一检查不重复计
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3e6e,Engine/Src/UnGame.cpp,1199,清理循环：GFileManager vptr+0x10 Delete(Game%i.usa)；FileSize<=0 停,是,反汇编推断,调用 0x81d3ee5 为 vptr+0xc FileSize；jg -> 0x81d3e38
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3ee5,Engine/Src/UnGame.cpp,1197,GFileManager vptr+0xc FileSize(Game%i.usa); >0 -> Delete@0x81d3e6e; <=0 -> 0x81d3eef,是,反汇编推断,GFileManager=0x8557fe0；FFileManagerUnix vtable 0x8456820
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3f0d,Engine/Src/UnGame.cpp,1202,load= 分支成功：ebx=1 return true（URL=LastURL 已 @0x81d3f08）,是,反汇编推断,operator= @0x81d3f08 在 FURL_op_assign scope 列出
+binary_native_Browse_branch,"UGameEngine::Browse(FURL, TMap const*, FString&)",081d3f41,Core/Inc/UnFile.h,203,"外部 URL 分支入口：Client->Viewport[0]->vtable+0x6c(""ENDFULLSCREEN"") @0x81d3f82；URL.String(0)+appLaunchURL @0x81d3fc8",是,反汇编推断,第二次 IsInternal 为假分支；返回 false
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6b8b,Engine/Src/UnGame.cpp,1319,[this+0x3c]!=0 -> USteam::StoreStats() @0x81d6b98; 0 -> skip,否,反汇编推断,line 1319-1320；符号 0x82bfb60
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6c1c,Engine/Src/UnGame.cpp,1336,保存加载路径：ProgressBarPhases_LoadSaved=0x855abe0；PreLoadGame @0x81d6bed-0x81d6c09,是,反汇编推断,ENGINE_PreLoadGame=0x86371a8；FindFunctionChecked + actor ProcessEvent
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6c26,Engine/Src/UnGame.cpp,1353,非保存路径：ProgressBarPhases_LoadMap=0x855ac40,是,反汇编推断,line 1332-1340
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6c89,Engine/Src/UnGame.cpp,1354,"*Error=""""; Logf(""LoadMap: %s"", URL.String(0))",是,反汇编推断,宽串 0x847a7ea
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6ddc,Engine/Src/UnGame.cpp,1414,Pending!=0 -> Pending->vtable+0x74 GetDriver -> [+0x38] -> [+0xb0] 存 [ebp-0x48cc]；否则置 0 @0x81d72b5,是,反汇编推断,line 1414；Pending==0 直接 URL 加载路径
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6edc,Engine/Src/UnGame.cpp,1437,首个包 linker 对象写 [ebp-0x48bc]（Pending 包路径 outer）,是,反汇编推断,count>0 时取 [array+0x10]；[ebp-0x48bc] 多次复用
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6f01,Core/Inc/UnObjBas.h,1148,ULevel 类懒注册（ds:0x8637540!=0）；否则 ULevel::StaticClass(),是,反汇编推断,UnLevel.h:149；@0x81da5a2 起懒初始化
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d6f7f,Engine/Src/UnGame.cpp,1515,GLevel!=0 -> engine vtable +0xf4（NotifyLevelChange）@0x81d6f7f；client viewport 清理至 0x81d708f（ResetLoaders 调用点 0x81d7075 见 helper scope）,是,反汇编推断,line 1514-1549
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d70eb,Engine/Src/UnGame.cpp,1561,"GIsEditor!=0 -> [this+0x110]=0；GIsEditor==0 -> 0x81da5c7 KTermActorKarma 遍历（HasOption(""push"") 调用点 0x81d70de 见 FURL_HasOption scope）",是,反汇编推断,line 1561-1569；KTermActorKarma=0x8313c50 @0x81da5ea
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d7147,Core/Inc/UnFile.h,203,"GRunningOS<6 || ==10 -> LoadMe_%i.usa 复制路径；其余 -> 直接路径 0x81d72c4（HasOption(""load"") 调用点 0x81d7121 见 FURL_HasOption scope）",是,反汇编推断,"GRunningOS=0x8556510；cmp eax,0xa + CF 组合；此为 URL→package 的 OS 分叉"
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d71ad,Engine/Src/UnGame.cpp,1610,"appSprintf(LoadMe_%i.usa, idx) → FileSize(vptr+0xc)/Delete(vptr+0x10) 重试循环",是,反汇编推断,宽串 0x8453eae；GFileManager vtable 0x8456820；重试 je @0x81da3e5
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d71f6,Engine/Src/UnGame.cpp,1615,"Logf(""Copying %s to %s"", URL.Map路径, LoadMe)",是,反汇编推断,宽串 0x8479d00
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d7219,Engine/Src/UnGame.cpp,1616,"GFileManager vptr+0x14 Copy(LoadMe, URL.Map,路径,1,1,0,0)；成功 -> 加载 LoadMe",是,反汇编推断,返回值 0 重试 @0x81d717a；非 0 → 0x85640f0=1 + StaticLoadObject @0x81d7294
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d72e3,Core/Inc/UnTemplate.h,1173,直接路径：0x85640f0=1 @0x81d72eb；准备 ebx=URL.Map data（空用 0x845d680）,是,反汇编推断,line 1581-1633；URL 直载不复制文件
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d7346,Engine/Src/UnGame.cpp,1633,"GLevel=eax; GetLevelInfo(); appSprintf(""%s - %s""); appStrcpy 写 LevelInfo[+0x3e0]",是,反汇编推断,宽串 0x847a828；0x85640f0=0 @0x81d7332 之后
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081d73d2,Engine/Src/UnGame.cpp,1656,Pending!=0 -> Pending vtable+0x84（连接确认后处理），前置 [obj+0x94]!=0,是,反汇编推断,line 1656；Pending 为非本地网络路径
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081da51f,Core/Inc/UnFile.h,209,"返回 false：ebx=0，guard 计数 [-1,-1] @0x81da51c/1f，ret",是,反汇编推断,异常 catch @0x81da41b-0x81da5a0；UrlFailed 报错；ResetLoaders @0x81da50b
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081db5c5,Engine/Src/UnGame.cpp,1973,"GLevel vtable+0x9c = ULevel::Listen；失败且 [GLevel+0x44]==0 -> LocalizeError(""ServerListen"")",是,反汇编推断,符号 0x81f7fa0；宽串 0x847abf8
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081db5ed,Engine/Src/UnGame.cpp,1978,LevelInfo[+0x36c] |= 0x10（客户端 viewport 条件 @0x81db620 可 &=~0x10）,是,反汇编推断,line 1978-1984
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081db686,Engine/Src/UnGame.cpp,2000,save-guard 未置位 -> FixUpLevel；[LevelInfo+0x36d]&1==0 -> 警告 @0x81dcf01,是,反汇编推断,宽串 0x847a2bc；line 1996-2006
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dc1ea,Engine/Src/UnGame.cpp,1388,GLevel==0 -> esi=0 @0x81dc1ea；GLevel!=0 -> esi=LevelInfo[+0x3d0] @0x81d6cda,是,反汇编推断,为 push 分支 Game%i.usa 提供 slot
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dc4ae,Engine/Src/UnGame.cpp,2131,遍历 actors：SetZone (vtable+0x108) @0x81dc457 / SetVolumes (+0x10c) @0x81dc4ae / PostBeginPlay (+0x110) @0x81dc580,否,反汇编推断,line 2126-2145；engine +0x70/+0x74 分段进度 @0x81dc481/4c7/4ee/599
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dc721,Engine/Src/UnGame.cpp,2258,LevelInfo[+0x36c] &= 0x7f（清 save-in-progress 位）,是,反汇编推断,line 2258；与 0x81db866 的 |=0x84 配对
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dc9b9,Engine/Src/UnGame.cpp,2303,engine vtable +0xfc StopProgressBar(this),是,反汇编推断,line 2303；符号 0x81d2af0
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dca15,Engine/Src/UnGame.cpp,2321,"MatchViewportsToActors(Client, IsServer?GLevel:GEntry, URL)",是,反汇编推断,line 2321；GEntry=[engine+0x114]
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dcb27,Engine/Src/UnGame.cpp,2353,"GLevel vtable+0xe4 = ULevel::DetailChange(GLevel, (LevelInfo[+0x36c]>>4)&1)",是,反汇编推断,符号 0x81f5400；非 engine vtable！调用紧随 sweep 之后
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dcb73,Engine/Src/UnGame.cpp,2378,返回 true：ebx=GLevel，FString 析构，GIsClient==0 直达；GIsClient!=0 先 SaveURLConfig×7,是,反汇编推断,"0x81dcb5e operator=(LastURL, URL)；SaveURLConfig 7 次见其 scope；异常 landing pad 0x81dcd0e -> 0x81dc2e9"
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dcda6,Engine/Src/UnGame.cpp,2271,"二次扫描：SetBase (AActor vtable+0xc0) @0x81dcda6；参数 actor, found,0,0,1.0f,0",否,反汇编推断,line 2212-2241；AActor::FindBase 备选路径
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dce8f,Engine/Src/UnGame.cpp,2093,IsServer 且 LevelInfo[+0x3dc]==0 且 GameInfo[+0x34c]&1==0 -> DestroyActor @0x81dce8f（vtable+0xac）,否,反汇编推断,line 2083-2122；AActor 标志 [actor+0x29]&0x10
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dcf3a,Engine/Src/UnGame.cpp,2263,save-guard 置位 [ebp-0x48bc]=1（跳过 FixUpLevel）→ jmp 0x81dc728,是,反汇编推断,"line 2265；test [LevelInfo+0x36c],4 @0x81db676 为真时的目标 0x81dcf20"
+binary_native_LoadMap_branch,"UGameEngine::LoadMap(FURL const&, FURL*, UPendingLevel*, TMap const*, FString&)",081dcf82,Engine/Src/UnGame.cpp,1943,GLevel vtable+0xa0 IsServer 且 LevelInfo[+0x410]==0 -> GameInfo 加载,是,反汇编推断,"StaticLoadClass(""ini:Engine.Engine.DefaultGame""/DefaultServerGame) @0x81dcfd7/0x81dd255；宽串 0x8479c7c/0x8479cb8"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d4517,Engine/Src/UnGame.cpp,548,"mov ebp,[eax+0xd8] -> call @0x81d4517",是,反汇编推断,"调用者 UGameEngine::Init()；mov ebp,[eax+0xd8] -> call @0x81d4517；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d495d,Engine/Src/UnGame.cpp,569,"mov edi,[eax+0xd8] -> call @0x81d495d",是,反汇编推断,"调用者 UGameEngine::Init()；mov edi,[eax+0xd8] -> call @0x81d495d；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d51f2,Engine/Src/UnGame.cpp,747,"mov eax,[eax+0xd8] -> call @0x81d51f2；[ebx]=engine vptr",是,反汇编推断,"调用者 UGameEngine::Exec(wchar_t const*,FOutputDevice&)；mov eax,[eax+0xd8] -> call @0x81d51f2；[ebx]=engine vptr；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d538d,Engine/Src/UnGame.cpp,757,"mov eax,[eax+0xd8] -> call @0x81d538d",是,反汇编推断,"调用者 UGameEngine::Exec(wchar_t const*,FOutputDevice&)；mov eax,[eax+0xd8] -> call @0x81d538d；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d5682,Engine/Src/UnGame.cpp,789,"mov eax,[eax+0xd8] -> call @0x81d5682",是,反汇编推断,"调用者 UGameEngine::Exec(wchar_t const*,FOutputDevice&)；mov eax,[eax+0xd8] -> call @0x81d5682；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081d58f7,Engine/Src/UnGame.cpp,799,"mov eax,[eax+0xd8] -> call @0x81d58f7",是,反汇编推断,"调用者 UGameEngine::Exec(wchar_t const*,FOutputDevice&)；mov eax,[eax+0xd8] -> call @0x81d58f7；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081dd631,Engine/Src/UnGame.cpp,2717,"mov esi,[eax+0xd8] -> call @0x81dd631",是,反汇编推断,"调用者 UGameEngine::Tick(float)；mov esi,[eax+0xd8] -> call @0x81dd631；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_Browse_caller,"UGameEngine::Browse(FURL, TMap const*, FString&) [engine vtable +0xd8]",081ddb25,Engine/Src/UnGame.cpp,2687,"mov edi,[eax+0xd8] -> call @0x81ddb25",是,反汇编推断,"调用者 UGameEngine::Tick(float)；mov edi,[eax+0xd8] -> call @0x81ddb25；直接 call/jmp 0x081d31a0 = 0 处"
+binary_native_LoadMap_caller,"UGameEngine::LoadMap(FURL const&,FURL*,UPendingLevel*,TMap const*,FString&) [engine vtable +0xdc]",081d387b,Engine/Src/UnGame.cpp,1213,"LoadMap(this,URL=URL,OutURL=URL,Pending=0,TravelInfo=[ebp+0x10],Error=[ebp+0x14])",是,反汇编推断,"IsLocalInternal 真分支；调用者 UGameEngine::Browse(FURL,TMap const*,FString&)；直接 call/jmp 0x081d6b60 = 0 处"
+binary_native_LoadMap_caller,"UGameEngine::LoadMap(FURL const&,FURL*,UPendingLevel*,TMap const*,FString&) [engine vtable +0xdc]",081d3d3c,Engine/Src/UnGame.cpp,1179,"LoadMap(this,URL=tempSaveURL,OutURL=&copy,Pending=0,TravelInfo=0,Error)",是,反汇编推断,"""load="" 分支；调用者 UGameEngine::Browse(FURL,TMap const*,FString&)；直接 call/jmp 0x081d6b60 = 0 处"
+binary_native_LoadMap_caller,"UGameEngine::LoadMap(FURL const&,FURL*,UPendingLevel*,TMap const*,FString&) [engine vtable +0xdc]",081d438b,Engine/Src/UnGame.cpp,475,"slot load @0x81d4342 mov edi,[eax+0xdc]; call edi",是,反汇编推断,line 426+；调用者 UGameEngine::Init()；直接 call/jmp 0x081d6b60 = 0 处
+binary_native_LoadMap_caller,"UGameEngine::LoadMap(FURL const&,FURL*,UPendingLevel*,TMap const*,FString&) [engine vtable +0xdc]",081ddc52,Engine/Src/UnGame.cpp,2748,call [edx+0xdc],是,反汇编推断,line 2592+；调用者 UGameEngine::Tick(float)；直接 call/jmp 0x081d6b60 = 0 处
+binary_native_FURL_judge,FURL::StaticInit(),082ed3c4,Engine/Src/UnURL.cpp,32,"GConfig vtable +0x14 GetStr(""URL"",""Protocol"") -> FURL::DefaultProtocol @0x8741c8c",否,符号表实锤+反汇编推断,"节 0x847312e ""URL"" / 键 0x8498fa4 ""Protocol""；非硬编码"
+binary_native_FURL_judge,FURL::StaticInit(),082ed3f9,Engine/Src/UnURL.cpp,33,"GConfig vtable +0x14 GetStr(""URL"",""ProtocolDescription"") -> 0x8741c80",否,符号表实锤+反汇编推断,键 0x8499174；FURL::DefaultProtocolDescription
+binary_native_FURL_judge,FURL::IsInternal() const,082ed73b,Core/Inc/UnFile.h,204,"guard 串 0x84990ba ""FURL::IsInternal"" 压入 guard 数组",否,符号表实锤+反汇编推断,函数 0x082ed720 size 0x75；Unwind @0x82ed786
+binary_native_FURL_judge,FURL::IsInternal() const,082ed746,Core/Inc/UnTemplate.h,1173,DefaultProtocol data=[0x8741c8c]/count=[0x8741c90]；count==0 用空串 0x845d680,否,符号表实锤+反汇编推断,"StaticInit @0x82ed380 从 GConfig 节 ""URL"" 键 ""Protocol"" 读取"
+binary_native_FURL_judge,FURL::IsInternal() const,082ed75f,Core/Inc/UnTemplate.h,1173,"cmp [this+0x4],0（Protocol.count）；0 -> 空串；非0 -> [this] data",否,反汇编推断,FString 槽 data+0/count+4/max+8；Protocol @0x0
+binary_native_FURL_judge,FURL::IsInternal() const,082ed76e,Core/Inc/UnTemplate.h,1271,"appStricmp(Protocol.data, FURL::DefaultProtocol.data)",否,反汇编推断,符号 0x8126c20；大小写不敏感比较
+binary_native_FURL_judge,FURL::IsInternal() const,082ed77a,Core/Inc/UnTemplate.h,1271,"test eax,eax; sete al -> bool（相等为真）",否,反汇编推断,不读 Host/Map/Port/Op/Portal/Valid
+binary_native_FURL_judge,FURL::IsLocalInternal() const,082ed7bc,Core/Inc/UnFile.h,204,"guard 串 0x84990cb ""FURL::IsLocalInternal""",否,符号表实锤+反汇编推断,函数 0x082ed7a0 size 0x5b；Unwind @0x82ed7ec
+binary_native_FURL_judge,FURL::IsLocalInternal() const,082ed7ca,Engine/Src/UnURL.cpp,421,call IsInternal；假 -> return 0（@0x82ed7d5 je 0x82ed7e0）,否,反汇编推断,全 ELF 对 IsInternal 的 5 处直接 call 之一
+binary_native_FURL_judge,FURL::IsLocalInternal() const,082ed7d9,Core/Inc/UnTemplate.h,1283,"cmp [this+0x10],1（Host FString count）；setbe al（空或单字符为真）",否,反汇编推断,Host 起始 offset 0xc、count 0x10；不比较 Host 内容
+binary_native_FURL_judge,FURL 字段偏移 (DWARF),082ee519,Engine/Src/UnURL.cpp,112,Protocol @0x0(FString 12B); Host @0xc; Port @0x18; Map @0x1c; Op(TArray<FString>) @0x28; Portal @0x34; Valid @0x40; size 68,否,符号表实锤,readelf --debug-dump=info：FURL byte_size=68；Op 类型 TArray<FString>(12B)
+binary_native_FURL_judge,FURL 字段偏移 (DWARF),082ee51d,Engine/Src/UnURL.cpp,112,"Op(TArray<FString>) data [URL+0x28], count [URL+0x2c], stride 0xc（FString 12B）",否,符号表实锤+反汇编推断,FURL::GetOption/AddOption/HasOption 遍历该数组；LoadMap GAME= 拼接同样遍历
+binary_native_FURL_ctor,FURL_ctor,081c3d87,Engine/Src/UnEngine.cpp,518,Link/URL 构造,否,符号表实锤+反汇编推断,caller UEngine::Exec
+binary_native_FURL_ctor,FURL_ctor,081d3477,Engine/Src/UnGame.cpp,1093,Link/Server 解析 (.unreal),是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_ctor,FURL_ctor,081d37f4,Engine/Src/UnGame.cpp,1154,pop: Game%i.usa,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_ctor,FURL_ctor,081d3cf3,Engine/Src/UnGame.cpp,1177,load=: Save%i.usa?load,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_ctor,FURL_ctor,081d44ca,Engine/Src/UnGame.cpp,545,默认 URL,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_ctor,FURL_ctor,081d4941,Engine/Src/UnGame.cpp,569,默认 URL,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_ctor,FURL_ctor,081d51ce,Engine/Src/UnGame.cpp,747,OPEN/MAP,否,符号表实锤+反汇编推断,caller UGameEngine::Exec
+binary_native_FURL_ctor,FURL_ctor,081d5369,Engine/Src/UnGame.cpp,757,OPEN/MAP,否,符号表实锤+反汇编推断,caller UGameEngine::Exec
+binary_native_FURL_ctor,FURL_ctor,081d565e,Engine/Src/UnGame.cpp,789,OPEN/MAP,否,符号表实锤+反汇编推断,caller UGameEngine::Exec
+binary_native_FURL_ctor,FURL_ctor,081dd605,Engine/Src/UnGame.cpp,2717,travel URL,是,符号表实锤+反汇编推断,caller UGameEngine::Tick
+binary_native_FURL_ctor,FURL_ctor,081ddb05,Engine/Src/UnGame.cpp,2687,travel URL,是,符号表实锤+反汇编推断,caller UGameEngine::Tick
+binary_native_FURL_ctor,FURL_ctor,081f6d73,Engine/Src/UnLevel.cpp,939,网络 URL,否,符号表实锤+反汇编推断,caller ULevel::NotifyReceivedText
+binary_native_FURL_ctor,FURL_ctor,081f79bb,Engine/Src/UnLevel.cpp,480,OPEN/MAP URL,否,符号表实锤+反汇编推断,caller ULevel::Exec
+binary_native_FURL_ctor,FURL_ctor,08323f81,IpDrv/Src/HTTPDownload.cpp,64,下载 URL,否,符号表实锤+反汇编推断,caller UHTTPDownload::ReceiveFile
+binary_native_FURL_ctor,FURL_ctor,08324041,IpDrv/Src/HTTPDownload.cpp,67,下载 URL,否,符号表实锤+反汇编推断,caller UHTTPDownload::ReceiveFile
+binary_native_FURL_ctor,FURL_ctor,083241eb,IpDrv/Src/HTTPDownload.cpp,69,下载 URL,否,符号表实锤+反汇编推断,caller UHTTPDownload::ReceiveFile
+binary_native_FURL_ctor,FURL_ctor,083264cb,IpDrv/Src/InternetLink.cpp,137,URL 解析,否,符号表实锤+反汇编推断,caller AInternetLink::execParseURL
+binary_native_FURL_copyctor,FURL_copyctor,081d3d0d,Engine/Src/UnGame.cpp,1178,load= 分支保留 OutURL 副本,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_copyctor,FURL_copyctor,081d44fb,Engine/Src/UnGame.cpp,548,URL 复制,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_copyctor,FURL_copyctor,081d58d3,Engine/Src/UnGame.cpp,799,URL 复制,否,符号表实锤+反汇编推断,caller UGameEngine::Exec
+binary_native_FURL_copyctor,FURL_copyctor,081db966,Engine/Src/UnGame.cpp,2060,FURL 复制到 GLevel+0x44,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_copyctor,FURL_copyctor,0830ce0a,Engine/Src/UnPenLev.cpp,122,网络 received URL,否,符号表实锤+反汇编推断,caller UNetPendingLevel::NotifyReceivedText
+binary_native_FURL_copyctor,FURL_copyctor,0830d430,Engine/Src/UnPenLev.cpp,180,网络 received URL,否,符号表实锤+反汇编推断,caller UNetPendingLevel::NotifyReceivedText
+binary_native_FURL_op_assign,FURL_op_assign,081d3483,Engine/Src/UnGame.cpp,1093,Link 解析后写回 URL,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_op_assign,FURL_op_assign,081d3800,Engine/Src/UnGame.cpp,1154,pop 写回 URL,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_op_assign,FURL_op_assign,081d39bc,Engine/Src/UnGame.cpp,1164,restart: URL=Engine.LastURL,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_op_assign,FURL_op_assign,081d3d51,Engine/Src/UnGame.cpp,1181,load= 成功后 URL=copy,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_op_assign,FURL_op_assign,081d3f08,Engine/Src/UnGame.cpp,1201,load= 收尾 LastURL=GLevel+0x44,是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_op_assign,FURL_op_assign,081dc090,Engine/Src/UnGame.cpp,1734,"GetOption(""load"") 非空 -> GLevel+0x44=URL",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_op_assign,FURL_op_assign,081dcb5e,Engine/Src/UnGame.cpp,2357,LastURL=URL,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_op_assign,FURL_op_assign,082ee92a,Engine/Src/UnURL.cpp,173,URL 构造内,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_op_assign,FURL_op_assign,082eea59,Engine/Src/UnURL.cpp,330,URL 构造内,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_op_assign,FURL_op_assign,082eec4c,Engine/Src/UnURL.cpp,221,URL 构造内,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_op_assign,FURL_op_assign,082ef1d8,Engine/Src/UnURL.cpp,307,URL 构造内,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_op_assign,FURL_op_assign,08324053,IpDrv/Src/HTTPDownload.cpp,67,下载 URL 复制,否,符号表实锤+反汇编推断,caller UHTTPDownload::ReceiveFile
+binary_native_FURL_op_assign,FURL_op_assign,083241fd,IpDrv/Src/HTTPDownload.cpp,69,下载 URL 复制,否,符号表实锤+反汇编推断,caller UHTTPDownload::ReceiveFile
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081bf49a,Engine/Src/UnController.cpp,97,玩家配置 URL,否,符号表实锤+反汇编推断,caller APlayerController::execUpdateURL
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcc32,Engine/Src/UnGame.cpp,2364,Name,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcc55,Engine/Src/UnGame.cpp,2365,Team,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcc78,Engine/Src/UnGame.cpp,2366,Class,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcc9b,Engine/Src/UnGame.cpp,2367,Skin,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dccbe,Engine/Src/UnGame.cpp,2368,Face,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcce1,Engine/Src/UnGame.cpp,2369,Voice,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_SaveURLConfig,FURL_SaveURLConfig,081dcd04,Engine/Src/UnGame.cpp,2370,OverrideClass,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081ae682,Engine/Src/UnCamera.cpp,355,viewport 选项,否,符号表实锤+反汇编推断,caller UViewport::Exec
+binary_native_FURL_HasOption,FURL_HasOption,081ae752,Engine/Src/UnCamera.cpp,379,viewport 选项,否,符号表实锤+反汇编推断,caller UViewport::Exec
+binary_native_FURL_HasOption,FURL_HasOption,081d355b,Engine/Src/UnGame.cpp,1117,"""failed""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d368f,Engine/Src/UnGame.cpp,1132,"""failed"" 二次检查",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d36e3,Engine/Src/UnGame.cpp,1117,"""entry""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d36fb,Engine/Src/UnGame.cpp,1117,"""disconnect""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d3713,Engine/Src/UnGame.cpp,1145,"""pop""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d38a3,Engine/Src/UnGame.cpp,1137,"""disconnect"" 二次检查",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d3981,Engine/Src/UnGame.cpp,1160,"""restart""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_HasOption,FURL_HasOption,081d6bab,Engine/Src/UnGame.cpp,1329,"""load""",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081d6d34,Engine/Src/UnGame.cpp,1392,"""quiet""",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081d70de,Engine/Src/UnGame.cpp,1551,"""push""",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081d7121,Engine/Src/UnGame.cpp,1581,"""load"" 二次检查",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081dada4,Engine/Src/UnGame.cpp,1702,选项检查,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081db4c0,Engine/Src/UnGame.cpp,1961,"""Listen""",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081dc183,Engine/Src/UnGame.cpp,1703,选项检查,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081dc1a1,Engine/Src/UnGame.cpp,1704,选项检查,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,081dc1d4,Engine/Src/UnGame.cpp,1705,选项检查,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_HasOption,FURL_HasOption,083019be,Engine/Src/UnConn.cpp,52,网络选项,否,符号表实锤+反汇编推断,caller UNetConnection::UNetConnection
+binary_native_FURL_HasOption,FURL_HasOption,08304dea,Engine/Src/UnDemoRec.cpp,172,网络选项,否,符号表实锤+反汇编推断,caller UDemoRecDriver::InitConnect
+binary_native_FURL_HasOption,FURL_HasOption,08304e03,Engine/Src/UnDemoRec.cpp,173,网络选项,否,符号表实锤+反汇编推断,caller UDemoRecDriver::InitConnect
+binary_native_FURL_HasOption,FURL_HasOption,08304e1c,Engine/Src/UnDemoRec.cpp,174,网络选项,否,符号表实锤+反汇编推断,caller UDemoRecDriver::InitConnect
+binary_native_FURL_HasOption,FURL_HasOption,08304e35,Engine/Src/UnDemoRec.cpp,175,网络选项,否,符号表实锤+反汇编推断,caller UDemoRecDriver::InitConnect
+binary_native_FURL_GetOption,FURL_GetOption,081bf043,Engine/Src/UnController.cpp,111,默认选项,否,符号表实锤+反汇编推断,caller APlayerController::execGetDefaultURL
+binary_native_FURL_GetOption,FURL_GetOption,081d3c31,Engine/Src/UnGame.cpp,1167,"""load=""",是,符号表实锤+反汇编推断,caller UGameEngine::Browse
+binary_native_FURL_GetOption,FURL_GetOption,081daeb3,Engine/Src/UnGame.cpp,1733,"""load"" 读取写 GLevel+0x44",是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_GetOption,FURL_GetOption,081f3023,Engine/Src/UnLevAct.cpp,726,accepted-list 选项,否,符号表实锤+反汇编推断,caller ULevel::SpawnPlayActor
+binary_native_FURL_GetOption,FURL_GetOption,082eeda1,Engine/Src/UnURL.cpp,280,构造内选项解析,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_AddOption,FURL_AddOption,081bf456,Engine/Src/UnController.cpp,95,玩家配置选项,否,符号表实锤+反汇编推断,caller APlayerController::execUpdateURL
+binary_native_FURL_AddOption,FURL_AddOption,081dcef7,Engine/Src/UnGame.cpp,2073,URL.Options 追加,是,符号表实锤+反汇编推断,caller UGameEngine::LoadMap
+binary_native_FURL_AddOption,FURL_AddOption,082ed9a7,Engine/Src/UnURL.cpp,451,配置加载选项,否,符号表实锤+反汇编推断,caller FURL::LoadURLConfig
+binary_native_FURL_AddOption,FURL_AddOption,082ee6ef,Engine/Src/UnURL.cpp,178,构造内选项,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_AddOption,FURL_AddOption,0830d931,Engine/Src/UnPenLev.cpp,177,网络 received 选项,否,符号表实锤+反汇编推断,caller UNetPendingLevel::NotifyReceivedText
+binary_native_FURL_LoadURLConfig,FURL_LoadURLConfig,081bef53,Engine/Src/UnController.cpp,109,默认 URL 配置,否,符号表实锤+反汇编推断,caller APlayerController::execGetDefaultURL
+binary_native_FURL_LoadURLConfig,FURL_LoadURLConfig,081d4423,Engine/Src/UnGame.cpp,535,引擎 URL 配置,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081bef3b,Engine/Src/UnController.cpp,108,宽串 URL,否,符号表实锤+反汇编推断,caller APlayerController::execGetDefaultURL
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081d222f,Engine/Src/UnGame.cpp,419,引擎默认 URL,否,符号表实锤+反汇编推断,caller UGameEngine::UGameEngine
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081d435b,Engine/Src/UnGame.cpp,475,默认 URL,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081d4404,Engine/Src/UnGame.cpp,534,默认 URL,否,符号表实锤+反汇编推断,caller UGameEngine::Init
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081f7677,Engine/Src/UnLevel.cpp,450,OPEN/MAP,否,符号表实锤+反汇编推断,caller ULevel::Exec
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081f8600,Engine/Src/UnLevel.cpp,87,Level 构造 URL,否,符号表实锤+反汇编推断,caller ULevel::ULevel
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,081f9c28,Engine/Inc/UnLevel.h,92,Level 内部构造,否,符号表实锤+反汇编推断,caller ULevel::InternalConstructor
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,082ee917,Engine/Src/UnURL.cpp,173,构造内委托,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,082eea46,Engine/Src/UnURL.cpp,330,构造内委托,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,082eec39,Engine/Src/UnURL.cpp,221,构造内委托,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,082ef1c5,Engine/Src/UnURL.cpp,307,构造内委托,否,符号表实锤+反汇编推断,"caller FURL::FURL(FURL*,wchar_t const*,ETravelType)"
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,08301eb9,Engine/Src/UnConn.cpp,17,空连接 URL,否,符号表实锤+反汇编推断,caller UNetConnection::UNetConnection
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,08303283,Engine/Src/UnDemoPenLev.cpp,62,demo received URL,否,符号表实锤+反汇编推断,caller UDemoPlayPendingLevel::NotifyReceivedText
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,08303758,Engine/Inc/UnLevel.h,92,demo pending URL,否,符号表实锤+反汇编推断,caller UDemoPlayPendingLevel::InternalConstructor
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,08304f2d,Engine/Src/UnDemoRec.cpp,139,录制驱动 URL,否,符号表实锤+反汇编推断,caller UDemoRecDriver::UDemoRecDriver
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,0830df88,Engine/Inc/UnLevel.h,92,网络 pending URL,否,符号表实锤+反汇编推断,caller UNetPendingLevel::InternalConstructor
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,08322dcd,IpDrv/Src/HTTPDownload.cpp,15,下载 URL,否,符号表实锤+反汇编推断,caller UHTTPDownload::UHTTPDownload
+binary_native_FURL_wchar_ctor,FURL_wchar_ctor,0832aeda,IpDrv/Src/TcpNetDriver.cpp,317,TCP URL,是,符号表实锤+反汇编推断,caller UTcpNetDriver::TickDispatch
+binary_native_pending_ctor,"UNetPendingLevel::UNetPendingLevel(UEngine*,FURL const&) @0x0830c8b0",081d3b05,Engine/Src/UnGame.cpp,1222,Browse pending 分支：StaticAllocateObject 后构造并写 GPendingLevel=[this+0x118] @0x81d3b0d,是,反汇编推断,全 ELF 1 处；懒初始化 UNetPendingLevel::PrivateStaticClass @ds:0x8741d44（@0x81d3fe8/0x81d3ff2）
+binary_native_pending_ctor,"UDemoPlayPendingLevel::UDemoPlayPendingLevel(UEngine*,FURL const&) @0x08302f10",081f7a87,Engine/Src/UnLevel.cpp,486,ULevel::Exec demo 播放分支构造 demo pending,是,反汇编推断,全 ELF 1 处
+binary_native_pending_ctor,UDemoPlayPendingLevel::InternalConstructor,08302cf1,Engine/Src/UnDemoPenLev.cpp,104,无直接 call：仅函数指针立即数 0x08303700 @0x08302cf1,是,反汇编推断,直接 call 数 = 0
+binary_native_pending_ctor,"UPendingLevel::UPendingLevel(UEngine*,FURL const&) @0x0830bf90",08302f2c,Engine/Src/UnDemoPenLev.cpp,20,UDemoPlayPendingLevel ctor 内调用基类 ctor,是,反汇编推断,全 ELF 1 处
+binary_native_pending_ctor,UNetPendingLevel::InternalConstructor,0830c361,Engine/Src/UnPenLev.cpp,345,无直接 call：仅函数指针立即数 0x0830df30 @0x0830c361,是,反汇编推断,直接 call 数 = 0
+binary_native_helper_StaticLoadObject,StaticLoadObject,0814001e,Core/Src/UnCorSc.cpp,4142,动态加载,否,反汇编推断,caller UObject::execDynamicLoadObject；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,0815b691,Core/Src/UnObj.cpp,2454,递归/自加载,否,反汇编推断,caller UObject::StaticLoadObject；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,0815b76c,Core/Inc/UnObjBas.h,1148,类加载,否,反汇编推断,caller UObject::StaticLoadClass；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,08167098,Core/Src/UnProp.cpp,893,属性导入,否,反汇编推断,caller UObjectProperty::ImportText；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,081c5f12,Core/Inc/UnObjBas.h,1148,引擎初始化,否,反汇编推断,caller UEngine::Init；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,081d6f2a,Core/Inc/UnObjBas.h,1148,Pending 路径 flags=0x1a,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,081d7294,Core/Inc/UnObjBas.h,1148,复制路径 flags=1,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,081d732d,Core/Inc/UnObjBas.h,1148,直接路径 flags=1,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,0834b8da,Core/Inc/UnObjBas.h,1148,特效加载,否,反汇编推断,caller AP2Emitter::execFireHurtRadius；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,0834d846,FPSGame/Src/DemoContentCommandlet.cpp,227,demo 内容,否,反汇编推断,caller UDemoContentCommandlet::Main；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_StaticLoadObject,StaticLoadObject,0834de29,FPSGame/Src/DemoContentCommandlet.cpp,268,demo 内容,否,反汇编推断,caller UDemoContentCommandlet::Main；全 ELF 11 处，其中 LoadMap 3 处
+binary_native_helper_GetPackageLinker,GetPackageLinker,0815b19e,Core/Src/UnObj.cpp,2506,包加载,否,反汇编推断,caller UObject::LoadPackage；全 ELF 5 处，其中 LoadMap 1 处
+binary_native_helper_GetPackageLinker,GetPackageLinker,0815b3e7,Core/Src/UnObj.cpp,2427,静态加载,否,反汇编推断,caller UObject::StaticLoadObject；全 ELF 5 处，其中 LoadMap 1 处
+binary_native_helper_GetPackageLinker,GetPackageLinker,081779be,Core/Src/UnLinker.cpp,382,导入校验,否,反汇编推断,caller ULinkerLoad::VerifyImport；全 ELF 5 处，其中 LoadMap 1 处
+binary_native_helper_GetPackageLinker,GetPackageLinker,081d1dba,Engine/Src/UnGame.cpp,393,主地图,否,反汇编推断,caller UGameEngine::BuildServerMasterMap；全 ELF 5 处，其中 LoadMap 1 处
+binary_native_helper_GetPackageLinker,GetPackageLinker,081d6e75,Engine/Src/UnGame.cpp,1433,Pending 包名→linker（entry+0x10）,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 5 处，其中 LoadMap 1 处
+binary_native_helper_VerifyLinker,VerifyLinker,081d6eb0,Engine/Src/UnGame.cpp,1435,Pending 包 linker 校验,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 1 处（唯一调用点）
+binary_native_helper_BeginLoad,BeginLoad,0815b171,Core/Src/UnObj.cpp,2502,包加载,否,反汇编推断,caller UObject::LoadPackage；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_BeginLoad,BeginLoad,0815b2b5,Core/Src/UnObj.cpp,2417,静态加载,否,反汇编推断,caller UObject::StaticLoadObject；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_BeginLoad,BeginLoad,08170f9e,Core/Src/UnCoreNet.cpp,314,对象索引,否,反汇编推断,caller UPackageMap::IndexToObject；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_BeginLoad,BeginLoad,081786b8,Core/Src/UnLinker.cpp,748,导入创建,否,反汇编推断,caller ULinkerLoad::CreateImport；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_BeginLoad,BeginLoad,081d1d02,Engine/Src/UnGame.cpp,383,主地图,否,反汇编推断,caller UGameEngine::BuildServerMasterMap；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_BeginLoad,BeginLoad,081d6e18,Engine/Src/UnGame.cpp,1421,line 1421,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 6 处，其中 LoadMap 1 处
+binary_native_helper_EndLoad,EndLoad,0815b1b4,Core/Src/UnObj.cpp,2514,包加载,否,反汇编推断,caller UObject::LoadPackage；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,0815b1e9,Core/Src/UnObj.cpp,2518,异常路径,否,反汇编推断,caller UObject::LoadPackage；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,0815b3a9,Core/Src/UnObj.cpp,2436,静态加载,否,反汇编推断,caller UObject::StaticLoadObject；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,0815b4c5,Core/Src/UnObj.cpp,2440,异常路径,否,反汇编推断,caller UObject::StaticLoadObject；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,08170fb4,Core/Src/UnCoreNet.cpp,316,对象索引,否,反汇编推断,caller UPackageMap::IndexToObject；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,081786cd,Core/Src/UnLinker.cpp,750,导入创建,否,反汇编推断,caller ULinkerLoad::CreateImport；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,081d1e93,Engine/Src/UnGame.cpp,407,主地图,否,反汇编推断,caller UGameEngine::BuildServerMasterMap；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,081d6f2f,Engine/Src/UnGame.cpp,1440,line 1440,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_EndLoad,EndLoad,081da425,Engine/Src/UnGame.cpp,1477,异常 catch 内 EndLoad,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 9 处，其中 LoadMap 2 处
+binary_native_helper_ResetLoaders,ResetLoaders,0815ab8f,Core/Src/UnObj.cpp,2289,linker 获取,否,反汇编推断,caller UObject::GetPackageLinker；全 ELF 5 处，其中 Browse 1 / LoadMap 2
+binary_native_helper_ResetLoaders,ResetLoaders,0815c184,Core/Src/UnObj.cpp,2845,包保存,否,反汇编推断,caller UObject::SavePackage；全 ELF 5 处，其中 Browse 1 / LoadMap 2
+binary_native_helper_ResetLoaders,ResetLoaders,081d35e3,Engine/Src/UnGame.cpp,1123,AbortToEntry,否,反汇编推断,caller UGameEngine::Browse；全 ELF 5 处，其中 Browse 1 / LoadMap 2
+binary_native_helper_ResetLoaders,ResetLoaders,081d7075,Engine/Src/UnGame.cpp,1540,旧 GLevel loader 复位,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 5 处，其中 Browse 1 / LoadMap 2
+binary_native_helper_ResetLoaders,ResetLoaders,081da50b,Engine/Src/UnGame.cpp,1494,异常 catch 内复位,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 5 处，其中 Browse 1 / LoadMap 2
+binary_native_helper_appParse,appParse,0810ca2f,SDLLaunch/Src/SDLLaunch.cpp,946,启动参数,否,反汇编推断,caller main；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,081165d3,SDLLaunch/Src/../../Core/Src/UnUnix.cpp,2114,基础目录,否,反汇编推断,caller appBaseDir；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08116d16,Core/Inc/FOutputDeviceFile.h,54,日志,否,反汇编推断,caller FOutputDeviceFile::Serialize；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08116d43,Core/Inc/FOutputDeviceFile.h,55,日志,否,反汇编推断,caller FOutputDeviceFile::Serialize；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08146c01,Core/Src/UnMisc.cpp,750,tail jmp,否,反汇编推断,caller appThrowf；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08146ea3,Core/Src/UnMisc.cpp,825,Parse 重载,否,反汇编推断,"caller Parse(wchar_t const*,wchar_t const*,FString&)；全 ELF 23 处，其中 LoadMap 1 处（GAME=）"
+binary_native_helper_appParse,appParse,08146fae,Core/Src/UnMisc.cpp,851,Parse 重载,否,反汇编推断,"caller Parse(...,long long&)；全 ELF 23 处，其中 LoadMap 1 处（GAME=）"
+binary_native_helper_appParse,appParse,0814712b,Core/Src/UnMisc.cpp,873,对象解析,否,反汇编推断,caller ParseObject；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0814722b,Core/Src/UnMisc.cpp,908,Parse 重载,否,反汇编推断,"caller Parse(...,FName&)；全 ELF 23 处，其中 LoadMap 1 处（GAME=）"
+binary_native_helper_appParse,appParse,08147772,Core/Src/UnMisc.cpp,1030,bool 解析,否,反汇编推断,caller ParseUBOOL；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08147864,Core/Src/UnMisc.cpp,1051,Parse 重载,否,反汇编推断,"caller Parse(...,FGuid&)；全 ELF 23 处，其中 LoadMap 1 处（GAME=）"
+binary_native_helper_appParse,appParse,0814b833,Core/Src/UnMisc.cpp,2023,初始化,否,反汇编推断,caller appInit；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0814ba1d,Core/Src/UnMisc.cpp,2081,初始化,否,反汇编推断,caller appInit；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0814ba81,Core/Src/UnMisc.cpp,2098,初始化,否,反汇编推断,caller appInit；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0814baa9,Core/Src/UnMisc.cpp,2102,初始化,否,反汇编推断,caller appInit；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0814baf2,Core/Src/UnMisc.cpp,2113,初始化,否,反汇编推断,caller appInit；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,081db44e,Engine/Src/UnGame.cpp,1937,GAME= 解析 @line 1937,是,反汇编推断,caller UGameEngine::LoadMap；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,081f31e7,Engine/Src/UnLevAct.cpp,744,accepted-list,否,反汇编推断,caller ULevel::SpawnPlayActor；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,081f363a,Engine/Src/UnLevAct.cpp,744,accepted-list,否,反汇编推断,caller ULevel::SpawnPlayActor；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,081f6ec3,Engine/Src/UnLevel.cpp,913,网络文本,否,反汇编推断,caller ULevel::NotifyReceivedText；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,08303234,Engine/Src/UnDemoPenLev.cpp,57,demo 文本,否,反汇编推断,caller UDemoPlayPendingLevel::NotifyReceivedText；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,0830d0d5,Engine/Src/UnPenLev.cpp,140,网络文本,否,反汇编推断,caller UNetPendingLevel::NotifyReceivedText；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_helper_appParse,appParse,083247db,IpDrv/Inc/UnIpDrv.h,251,本机地址,否,反汇编推断,caller getlocalhostaddr；全 ELF 23 处，其中 LoadMap 1 处（GAME=）
+binary_native_PostLoadGame_guard,load guard [ebp-0x48bc] / ENGINE_PreLoadGame,081d6bed,Engine/Inc/EngineClasses.h,1014,"URL.HasOption(""load"") 真：遍历 GLevel actors 调 ENGINE_PreLoadGame @0x86371a8",是,反汇编推断,FindFunctionChecked + ProcessEvent @0x81d6bed-0x81d6c09；PostLoadGame 的前置对称事件
+binary_native_PostLoadGame_guard,load guard [ebp-0x48bc] 清零分支,081dc717,Engine/Src/UnGame.cpp,1992,未置位 -> FixUpLevel 流程，末尾 [ebp-0x48bc]=0 @0x81dc717，汇入 0x81dc728,是,反汇编推断,line 1992；同槽多次复用，禁写单一 local 名
+binary_native_PostLoadGame_guard,PostLoadGame guard 读取,081dca8d,Engine/Src/UnGame.cpp,2339,ecx=[ebp-0x48bc]（@0x81dca8d），test @0x81dca9e：0 -> 0x81dcbc4 跳过 sweep；非0 -> 0x81dcaa6 全员扫描,是,反汇编推断,line 2339-2341；同一检查的 load/test 不重复计
+binary_native_PostLoadGame_guard,ENGINE_PostLoadGame 派发,081dcada,Engine/Inc/EngineClasses.h,1010,"FindFunctionChecked(ENGINE_PostLoadGame=0x86371b4,0) + actor vtable+0x14 ProcessEvent @0x81dcaf6",是,反汇编推断,遍历 GLevel actors（[GLevel+0x2c]/[+0x30]），跳 null
+binary_native_PostLoadGame_guard,ULevel::DetailChange(int) @0x081f5400,081dcb13,Engine/Src/UnGame.cpp,2353,"edx=(BYTE[LevelInfo+0x36c]>>4)&1；call [ecx+0xe4](GLevel,edx) @0x81dcb27",是,反汇编推断,ULevel vtable 0x8482920；+0xe4 槽值 0x81f5400；不是 engine vtable
+binary_native_PostLoadGame_guard,load guard [ebp-0x48bc] 置位分支,081dcf20,Engine/Src/UnGame.cpp,2265,"[LevelInfo+0x36c]&4 非0 -> GLevel=[engine+0x110], 复制 [+0x2c4]->[GLevel+0xd0], [ebp-0x48bc]=1 @0x81dcf3a, jmp 0x81dc728",是,反汇编推断,跳过 FixUpLevel；line 2263-2265
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,081ed2db,Engine/Src/UnLevAct.cpp,1610,call [eax+0xdc],否,反汇编推断,函数 ULevel::SinglePointCheck：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,081ed4de,Engine/Src/UnLevAct.cpp,1643,call [eax+0xdc],否,反汇编推断,函数 ULevel::EncroachingWorldGeometry：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,081f1963,Engine/Src/UnLevAct.cpp,2077,"mov eax,[ebx+0xdc] -> call @0x81f19c9",否,反汇编推断,函数 APawn::SetZone：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,081fc485,Engine/Src/UnLevTic.cpp,351,call [eax+0xdc],否,反汇编推断,函数 AActor::Tick：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,08242b6f,Engine/Src/UnPhysic.cpp,2344,"mov eax,[ebx+0xdc] -> call @0x8242bca",否,反汇编推断,函数 APawn::physLadder：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,08242f12,Engine/Src/UnPhysic.cpp,2292,"mov eax,[ebx+0xdc] -> call @0x8242f85",否,反汇编推断,函数 APawn::physLadder：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,0824338b,Engine/Src/UnPhysic.cpp,2304,"mov eax,[ebx+0xdc] -> call @0x82433ef",否,反汇编推断,函数 APawn::physLadder：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,08243420,Engine/Src/UnPhysic.cpp,2269,"mov eax,[ebx+0xdc] -> call @0x8243464",否,反汇编推断,函数 APawn::physLadder：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,0824a761,Engine/Src/UnReach.cpp,291,"mov edx,[ebx+0xdc] -> call @0x824a80b",否,反汇编推断,函数 UReachSpec::PlaceScout：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,08285819,Engine/Src/UnSkeletalMesh.cpp,789,call [eax+0xdc],否,反汇编推断,函数 USkeletalMeshInstance::IsAnimTweening：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+binary_native_slot_dc_excluded,slot +0xdc 非 engine 对象命中（排除）,08355485,FPSGame/Src/FPSPawn.cpp,656,call [eax+0xdc],否,反汇编推断,函数 AFPSPawn::Tick：此 +0xdc 属其它类 vtable/结构字段，不计入 LoadMap 调用者
+script_travel_distribution,ClientTravel( calls in Engine,,rebuild/Engine/Classes/*.uc,,"6 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,ClientTravel( calls in Shell,,rebuild/Shell/Classes/*.uc,,"6 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,ClientTravel( calls in UTBrowser,,rebuild/UTBrowser/Classes/*.uc,,"4 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,ClientTravel( calls in UBrowser,,rebuild/UBrowser/Classes/*.uc,,"3 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,ClientTravel( calls in UWindow,,rebuild/UWindow/Classes/*.uc,,"2 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,ClientTravel( calls in FPSGame,,rebuild/FPSGame/Classes/*.uc,,"1 executable ClientTravel( call sites (comments/declarations excluded); all=23, calls=22",是,脚本源码（行为未动态验证）,ClientTravel( 按包分布；全部 23 处 / 调用 22 处 / 声明 1 处 / 调用文件 16
+script_travel_distribution,SendPlayerTo( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"23 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerTo( calls in Shell,,rebuild/Shell/Classes/*.uc,,"8 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerTo( calls in GameTypes,,rebuild/GameTypes/Classes/*.uc,,"2 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerTo( calls in AWShell,,rebuild/AWShell/Classes/*.uc,,"1 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerTo( calls in MoreGame,,rebuild/MoreGame/Classes/*.uc,,"1 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerTo( calls in PostalArcade,,rebuild/PostalArcade/Classes/*.uc,,"1 executable SendPlayerTo( call sites (comments/declarations excluded); all=38, calls=36",是,脚本源码（行为未动态验证）,SendPlayerTo( 按包分布；全部 38 处 / 调用 36 处 / 声明 2 处 / 调用文件 13
+script_travel_distribution,SendPlayerEx( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"5 executable SendPlayerEx( call sites (comments/declarations excluded); all=8, calls=5",是,脚本源码（行为未动态验证）,SendPlayerEx( 按包分布；全部 8 处 / 调用 5 处 / 声明 3 处 / 调用文件 3
+script_travel_distribution,PreLevelChange( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"1 executable PreLevelChange( call sites (comments/declarations excluded); all=2, calls=1",否,脚本源码（行为未动态验证）,PreLevelChange( 按包分布；全部 2 处 / 调用 1 处 / 声明 1 处 / 调用文件 1
+script_travel_distribution,PostLevelChange( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"1 executable PostLevelChange( call sites (comments/declarations excluded); all=2, calls=1",否,脚本源码（行为未动态验证）,PostLevelChange( 按包分布；全部 2 处 / 调用 1 处 / 声明 1 处 / 调用文件 1
+script_travel_distribution,PreTravel( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"13 executable PreTravel( call sites (comments/declarations excluded); all=33, calls=17",是,脚本源码（行为未动态验证）,PreTravel( 按包分布；全部 33 处 / 调用 17 处 / 声明 16 处 / 调用文件 13
+script_travel_distribution,PreTravel( calls in Inventory,,rebuild/Inventory/Classes/*.uc,,"2 executable PreTravel( call sites (comments/declarations excluded); all=33, calls=17",是,脚本源码（行为未动态验证）,PreTravel( 按包分布；全部 33 处 / 调用 17 处 / 声明 16 处 / 调用文件 13
+script_travel_distribution,PreTravel( calls in WorkshopSample,,rebuild/WorkshopSample/Classes/*.uc,,"2 executable PreTravel( call sites (comments/declarations excluded); all=33, calls=17",是,脚本源码（行为未动态验证）,PreTravel( 按包分布；全部 33 处 / 调用 17 处 / 声明 16 处 / 调用文件 13
+script_travel_distribution,PostTravel( calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"6 executable PostTravel( call sites (comments/declarations excluded); all=25, calls=13",是,脚本源码（行为未动态验证）,PostTravel( 按包分布；全部 25 处 / 调用 13 处 / 声明 12 处 / 调用文件 12
+script_travel_distribution,PostTravel( calls in WorkshopSample,,rebuild/WorkshopSample/Classes/*.uc,,"4 executable PostTravel( call sites (comments/declarations excluded); all=25, calls=13",是,脚本源码（行为未动态验证）,PostTravel( 按包分布；全部 25 处 / 调用 13 处 / 声明 12 处 / 调用文件 12
+script_travel_distribution,PostTravel( calls in GameTypes,,rebuild/GameTypes/Classes/*.uc,,"3 executable PostTravel( call sites (comments/declarations excluded); all=25, calls=13",是,脚本源码（行为未动态验证）,PostTravel( 按包分布；全部 25 处 / 调用 13 处 / 声明 12 处 / 调用文件 12
+script_travel_distribution,Travel( calls in UDebugMenu,,rebuild/UDebugMenu/Classes/*.uc,,"2 executable Travel( call sites (comments/declarations excluded); all=3, calls=2",是,脚本源码（行为未动态验证）,Travel( 按包分布；全部 3 处 / 调用 2 处 / 声明 1 处 / 调用文件 1
+script_travel_distribution,Browse( calls in UBrowser,,rebuild/UBrowser/Classes/*.uc,,"1 executable Browse( call sites (comments/declarations excluded); all=2, calls=1",否,脚本源码（行为未动态验证）,Browse( 按包分布；全部 2 处 / 调用 1 处 / 声明 1 处 / 调用文件 1
+script_travel_distribution,?load= calls in Engine,,rebuild/Engine/Classes/*.uc,,"1 executable ?load= call sites (comments/declarations excluded); all=2, calls=2",是,脚本源码（行为未动态验证）,?load= 按包分布；全部 2 处 / 调用 2 处 / 声明 0 处 / 调用文件 2
+script_travel_distribution,?load= calls in Postal2Game,,rebuild/Postal2Game/Classes/*.uc,,"1 executable ?load= call sites (comments/declarations excluded); all=2, calls=2",是,脚本源码（行为未动态验证）,?load= 按包分布；全部 2 处 / 调用 2 处 / 声明 0 处 / 调用文件 2
+script_travel_representative,ClientTravel( @ Engine/Classes/Admin.uc:43,,rebuild/Engine/Classes/Admin.uc,43,"ClientTravel( ""?restart"", TRAVEL_Relative, false );",是,脚本源码（行为未动态验证）,ClientTravel( 代表性调用；ClientTravel( 总 23 处 / 调用 22 处
+script_travel_representative,ClientTravel( @ Engine/Classes/GameInfo.uc:616,,rebuild/Engine/Classes/GameInfo.uc,616,"P.ClientTravel( URL, TRAVEL_Relative, bItems );",是,脚本源码（行为未动态验证）,ClientTravel( 代表性调用；ClientTravel( 总 23 处 / 调用 22 处
+script_travel_representative,SendPlayerTo( @ AWShell/Classes/AWMenuStart.uc:40,,rebuild/AWShell/Classes/AWMenuStart.uc,40,"usegame.SendPlayerTo(p2p, StartGameURL);",是,脚本源码（行为未动态验证）,SendPlayerTo( 代表性调用；SendPlayerTo( 总 38 处 / 调用 36 处
+script_travel_representative,SendPlayerTo( @ GameTypes/Classes/AWPGameInfo.uc:77,,rebuild/GameTypes/Classes/AWPGameInfo.uc,77,"SendPlayerTo(Player, WeekendStartURL);",是,脚本源码（行为未动态验证）,SendPlayerTo( 代表性调用；SendPlayerTo( 总 38 处 / 调用 36 处
+script_travel_representative,SendPlayerEx( @ Postal2Game/Classes/P2GameInfo.uc:328,,rebuild/Postal2Game/Classes/P2GameInfo.uc,328,"Super.SendPlayerEx(player, URL, TravelType, TravelItems);",是,脚本源码（行为未动态验证）,SendPlayerEx( 代表性调用；SendPlayerEx( 总 8 处 / 调用 5 处
+script_travel_representative,SendPlayerEx( @ Postal2Game/Classes/P2GameInfoSingle.uc:2339,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,2339,"Super.SendPlayerEx(player, URL, TravelType, TravelItems);",是,脚本源码（行为未动态验证）,SendPlayerEx( 代表性调用；SendPlayerEx( 总 8 处 / 调用 5 处
+script_travel_representative,PreLevelChange( @ Postal2Game/Classes/P2GameInfoSingle.uc:2457,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,2457,"TheGameState.PreLevelChange(P2Player(Player).MyPawn, ParseLevelName(Level.GetLocalURL()));",是,脚本源码（行为未动态验证）,PreLevelChange( 代表性调用；PreLevelChange( 总 2 处 / 调用 1 处
+script_travel_representative,PostLevelChange( @ Postal2Game/Classes/P2GameInfoSingle.uc:2176,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,2176,"TheGameState.PostLevelChange(PlayerPawn, ParseLevelName(Level.GetLocalURL()));",是,脚本源码（行为未动态验证）,PostLevelChange( 代表性调用；PostLevelChange( 总 2 处 / 调用 1 处
+script_travel_representative,PreTravel( @ Inventory/Classes/LauncherWeapon.uc:618,,rebuild/Inventory/Classes/LauncherWeapon.uc,618,Super.PreTravel();,是,脚本源码（行为未动态验证）,PreTravel( 代表性调用；PreTravel( 总 33 处 / 调用 17 处
+script_travel_representative,PreTravel( @ Inventory/Classes/LauncherWeapon.uc:754,,rebuild/Inventory/Classes/LauncherWeapon.uc,754,Super.PreTravel();,是,脚本源码（行为未动态验证）,PreTravel( 代表性调用；PreTravel( 总 33 处 / 调用 17 处
+script_travel_representative,PostTravel( @ GameTypes/Classes/AWGameSPFinal.uc:16,,rebuild/GameTypes/Classes/AWGameSPFinal.uc,16,Super.PostTravel(PlayerPawn);,是,脚本源码（行为未动态验证）,PostTravel( 代表性调用；PostTravel( 总 25 处 / 调用 13 处
+script_travel_representative,PostTravel( @ GameTypes/Classes/EmptyGameInfo.uc:20,,rebuild/GameTypes/Classes/EmptyGameInfo.uc,20,Super.PostTravel(PlayerPawn);,是,脚本源码（行为未动态验证）,PostTravel( 代表性调用；PostTravel( 总 25 处 / 调用 13 处
+script_travel_representative,Travel( @ UDebugMenu/Classes/UDebugSmallLoadMapButton.uc:36,,rebuild/UDebugMenu/Classes/UDebugSmallLoadMapButton.uc,36,"Root.Master.Travel(""""$URL$""?Listen"");",是,脚本源码（行为未动态验证）,Travel( 代表性调用；Travel( 总 3 处 / 调用 2 处
+script_travel_representative,Travel( @ UDebugMenu/Classes/UDebugSmallLoadMapButton.uc:38,,rebuild/UDebugMenu/Classes/UDebugSmallLoadMapButton.uc,38,Root.Master.Travel(URL);,是,脚本源码（行为未动态验证）,Travel( 代表性调用；Travel( 总 3 处 / 调用 2 处
+script_travel_representative,Browse( @ UBrowser/Classes/UBrowserUpdateServerLink.uc:34,,rebuild/UBrowser/Classes/UBrowserUpdateServerLink.uc,34,"Browse(UpdateServerAddress, URIs[CurrentURI], UpdateServerPort, UpdateServerTimeout);",是,脚本源码（行为未动态验证）,Browse( 代表性调用；Browse( 总 2 处 / 调用 1 处
+script_travel_representative,?load= @ Engine/Classes/PlayerController.uc:1974,,rebuild/Engine/Classes/PlayerController.uc,1974,"ClientTravel( ""?load=9"", TRAVEL_Absolute, false);",是,脚本源码（行为未动态验证）,?load= 代表性调用；?load= 总 2 处 / 调用 2 处
+script_travel_representative,?load= @ Postal2Game/Classes/P2GameInfoSingle.uc:27,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,27,"const LOADGAME_URL				= ""?load="";",是,脚本源码（行为未动态验证）,?load= 代表性调用；?load= 总 2 处 / 调用 2 处
+script_travel_representative,LOADGAME_URL const @ Postal2Game/P2GameInfoSingle.uc:27,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,27,"const LOADGAME_URL = ""?load="";",是,脚本源码（行为未动态验证）,LOADGAME_URL 另 @1125/2296；SendPlayerEx @2296 用 InStr 判别 ?load=
+script_travel_representative,LOADGAME_URL @ P2GameInfoSingle.uc:1125,,rebuild/Postal2Game/Classes/P2GameInfoSingle.uc,1125,"SendPlayerTo(GetPlayer(), LOADGAME_URL$Slot, true);",是,脚本源码（行为未动态验证）,?load= 由此进入 SendPlayerTo→SendPlayerEx→ClientTravel

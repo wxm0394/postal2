@@ -1,0 +1,62 @@
+﻿section,metric,value,note
+binary,file,game/POSTAL 2/System/postal2-bin,只读分析对象
+binary,sha256,324c3916be1a7f315b830b9c88cac65ef7a326de7012d4b8586f58f17294bb29,分析前后一致
+binary,size_bytes,54057265,"file: ELF 32-bit LSB executable, Intel 80386, with debug_info, not stripped"
+binary,nm_defined_lines,15118,nm --defined-only
+binary,nm_defined_type_T,6455,
+binary,nm_defined_type_W,3372,
+binary,nm_defined_type_V,1519,
+binary,nm_defined_type_b,1301,
+binary,nm_defined_type_B,1195,
+binary,nm_defined_type_D,715,
+binary,nm_defined_type_t,446,
+binary,nm_defined_type_d,62,
+binary,nm_defined_type_r,33,
+binary,nm_defined_type_u,15,
+binary,nm_defined_type_R,5,
+binary,nm_all_lines,15393,
+binary,nm_dynamic_lines,13551,nm -D
+binary,dynsym_entries,13552,readelf: 10097 FUNC = 9826 defined + 271 undef
+binary,symtab_entries,15754,readelf: 10543 FUNC = 10272 defined + 271 undef
+binary,exec_function_symbols,587,"Class::execName(FFrame&, void*), 40 classes"
+binary,int_exec_data_symbols,586,int<Class>exec<Name>; 差 UObject::execUndefined
+binary,g_natives_symbols,41,GNatives + 40 per-class G*Natives; GCoreUObjectNatives size 3372=281*12
+declarations,accurate_total,490,7 packages; function 381 / event 4 / operator 92 / preoperator 9 / postoperator 4
+declarations,legacy_378_total,378,old line-start parser; includes 4 block-comment false positives
+declarations,bridge_legacy_to_active,374,legacy entries locatable in accurate active set
+declarations,bridge_comment_only,4,Core.Locale 25/28/31 + BaseFX.Fluid 500
+declarations,accurate_extra_vs_legacy,116,Core operator 88 + Engine operator 4 + Engine non-line-start function 23 + Core Object.Rand 1
+reconciliation_490,found,471,found exec symbol/handler; 366 function/event + 105 operators
+reconciliation_490,missing,19,Editor.BrushBuilder 13 + Editor.MaterialFactory 1 + Engine.ScriptedTexture 5
+reconciliation_490,legacy_found,355,old 378口径
+reconciliation_490,legacy_missing,23,19 active missing + 4 comment-only
+operators,total,105,UObject 101 + AActor 4
+operators,mapped_to_existing_handler,105,symbol/address 符号表实锤; pairing naming convention / registration crosscheck
+operators,registration_crosschecked,100,parsed GRegisterNative slot->handler matches; 0 mismatch
+operators,unverified_pairing,5,Actor color ops native 549-552 (4) + ClockwiseFrom no index (1)
+operators,gnatives_register_calls,283,_GLOBAL__sub_I_GNatives 0x0810f0e0-0x08110fb0; 66 calls not resolved as direct immediate index excluded from crosscheck
+operators,parsed_direct_immediate_index_registrations,217,unique indices 0-543; slot->handler crosscheck source
+operators,crosscheck_mismatch,0,100 crosschecked operators match same exec handler
+gur89,triage_原生层静态能答,31,
+gur89,triage_必须运行时,17,
+gur89,triage_已有部分证据,41,
+gur89,subtype_C2 新静态分析（原生二进制/ELF-DWARF）,11,under 原生层静态能答
+gur89,subtype_C2 新静态分析（纯静态脚本/数据包，非 native 二进制）,13,under 原生层静态能答
+gur89,subtype_C2 新静态分析（脚本+原生混合）,7,under 原生层静态能答
+gur89,subtype_PCE-WS-02 既有静态研究（部分/完整映射）,11,under 已有部分证据
+gur89,subtype_已更正/保留无动作（档案类；非机制结论/记录类）,13,under 已有部分证据
+gur89,subtype_既有状态 PARTIAL（静态+运行时边界）,2,under 已有部分证据
+gur89,subtype_既有静态证据（C1 定向重读）,8,under 已有部分证据
+gur89,subtype_记录/文档对账（档案类；非机制结论/记录类）,7,under 已有部分证据
+gur89,subtype_外部环境/渲染器(C7),1,under 必须运行时
+gur89,subtype_存档文件访问(C5),3,under 必须运行时
+gur89,subtype_授权范围边界(C6),1,under 必须运行时
+gur89,subtype_运行时观测(C4),12,under 必须运行时
+gur89,c2_surface_native_elf,11,"GUR-001,003,011,016,018,024,030,046,065,067,068"
+gur89,c2_surface_pure_static,13,"GUR-005,021,035,037,038,039,041,042,044,045,051,052,063"
+gur89,c2_surface_script_native_mixed,7,"GUR-006,007,008,026,047,050,087"
+gur89,archive_non_mechanism_record,20,C3 7 + C8 13; literal 非机制结论/记录类
+subsystem14,triage_原生层静态能答,8,
+subsystem14,triage_必须运行时,1,
+subsystem14,triage_已有部分证据,5,
+top20,targets,20,06_TOP20_DEEP_DIVE_TARGETS.csv

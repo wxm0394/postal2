@@ -1,0 +1,35 @@
+scope,target,address,line,argument,travel_inventory_relevant,evidence_level,note
+binary_native_SetOwner,ULevel::DestroyActor,81f0ed3,,esi.SetOwner(None) ; [esp]=esi, [esp+0x4]=0,否,符号表实锤+反汇编推断,销毁 Actor 时清空其 Owner；位于 ULevel::DestroyActor (0x81f0900)
+binary_native_SetOwner,ULevel::SpawnActor,81f2600,,newActor.SetOwner(LevelInfo) ; [esp]=esi (new actor), [esp+0x4]=GetLevelInfo() result,否,符号表实锤+反汇编推断,新生成 Actor 归属关卡信息 Actor (LevelInfo)；位于 ULevel::SpawnActor (0x81f20a0)
+binary_native_execSetOwner,AActor::execSetOwner,8279a58,,this.SetOwner(NewOwner) ; NewOwner 从字节码拆箱到 [esp+0x1c]，再 call 819ca20,否,符号表实锤+反汇编推断,execSetOwner 内部委派原生 SetOwner；execSetOwner (0x82799f0) 自身无直接调用者（VM 经 GNatives[272] 分发）
+script,Pawn::PossessedBy,rebuild/Engine/Classes/Pawn.uc,303,SetOwner(Controller) ; // for network replication,否,脚本源码（行为未动态验证）,pawn 被控制器拥有
+script,Pawn::UnPossessed,rebuild/Engine/Classes/Pawn.uc,311,SetOwner(None),否,脚本源码（行为未动态验证）,解除控制器归属
+script,Pawn::AddItem,rebuild/Engine/Classes/Pawn.uc,922,NewItem.SetOwner(Self),是,脚本源码（行为未动态验证）,库存物品 Owner 设为持有 pawn（库存归属建立）
+script,Pawn::Remove/TakeItem,rebuild/Engine/Classes/Pawn.uc,961,Item.SetOwner(None),是,脚本源码（行为未动态验证）,库存物品 Owner 清空（库存移除）
+script,Pawn::(PRI),rebuild/Engine/Classes/Pawn.uc,1276,PlayerReplicationInfo.SetOwner(Controller),否,脚本源码（行为未动态验证）,PlayerReplicationInfo 归属控制器
+script,P2Pawn::AddInventory,rebuild/Postal2Game/Classes/P2Pawn.uc,3205,NewItem.SetOwner(Self),是,脚本源码（行为未动态验证）,AddInventory：库存物品 Owner 设为 Self
+script,P2Pawn::DeleteInventory,rebuild/Postal2Game/Classes/P2Pawn.uc,3435,Item.SetOwner(None),是,脚本源码（行为未动态验证）,DeleteInventory：库存物品 Owner 清空
+script,P2Weapon,rebuild/Postal2Game/Classes/P2Weapon.uc,2945,MF.SetOwner(Owner),是,脚本源码（行为未动态验证）,武器相关物品 Owner 交接（库存/武器归属）
+script,AWGrenadeProjectile,rebuild/AWInventory/Classes/AWGrenadeProjectile.uc,21,SetOwner(Instigator),否,脚本源码（行为未动态验证）,投射物生成时归属发射者
+script,GaryHeadWeapon,rebuild/AWInventory/Classes/GaryHeadWeapon.uc,45,SetOwner(Instigator),否,脚本源码（行为未动态验证）,武器生成/使用时归属 Instigator
+script,GaryHeadWeapon,rebuild/AWInventory/Classes/GaryHeadWeapon.uc,68,SetOwner(Instigator),否,脚本源码（行为未动态验证）,同上
+script,MacheteWeapon,rebuild/AWInventory/Classes/MacheteWeapon.uc,674,SetOwner(Instigator),否,脚本源码（行为未动态验证）,同上
+script,ScytheWeapon,rebuild/AWInventory/Classes/ScytheWeapon.uc,631,SetOwner(Instigator),否,脚本源码（行为未动态验证）,同上
+script,SledgeWeapon,rebuild/AWInventory/Classes/SledgeWeapon.uc,633,SetOwner(Instigator),否,脚本源码（行为未动态验证）,同上
+script,Explosion,rebuild/BaseFX/Classes/Explosion.uc,68,SetOwner(None),否,脚本源码（行为未动态验证）,爆炸特效无 Owner
+script,FireEmitter,rebuild/BaseFX/Classes/FireEmitter.uc,72,SetOwner(None),否,脚本源码（行为未动态验证）,火焰特效无 Owner
+script,AWPerson,rebuild/BasePeople/Classes/AWPerson.uc,1974,usestump.SetOwner(usepawn),否,脚本源码（行为未动态验证）,木桩归属人物
+script,BloodSpoutFeeder,rebuild/BasePeople/Classes/BloodSpoutFeeder.uc,119,SetOwner(None),否,脚本源码（行为未动态验证）,血喷特效无 Owner
+script,ThroatBloodSpoutFeeder,rebuild/BasePeople/Classes/ThroatBloodSpoutFeeder.uc,125,SetOwner(None),否,脚本源码（行为未动态验证）,同上
+script,FluidTrail,rebuild/FX/Classes/FluidTrail.uc,62,SetOwner(None),否,脚本源码（行为未动态验证）,流体迹象无 Owner
+script,SmokeHitPuff,rebuild/FX/Classes/SmokeHitPuff.uc,31,SetOwner(None),否,脚本源码（行为未动态验证）,烟雾特效无 Owner
+script,SparkHit,rebuild/FX/Classes/SparkHit.uc,29,SetOwner(None),否,脚本源码（行为未动态验证）,火花特效无 Owner
+script,WeatherEffect,rebuild/FX2/Classes/WeatherEffect.uc,28,SetOwner(Player),否,脚本源码（行为未动态验证）,天气特效归属玩家
+script,GrenadeProjectile,rebuild/Inventory/Classes/GrenadeProjectile.uc,43,SetOwner(Instigator),否,脚本源码（行为未动态验证）,手雷投射物归属发射者
+script,GameObject,rebuild/MultiBase/Classes/GameObject.uc,33,SetOwner(None),否,脚本源码（行为未动态验证）,游戏对象无 Owner
+script,FireTorsoEmitter,rebuild/Postal2Game/Classes/FireTorsoEmitter.uc,83,SetOwner(None),否,脚本源码（行为未动态验证）,躯干发射器无 Owner
+script,P2DualWieldWeapon,rebuild/Postal2Game/Classes/P2DualWieldWeapon.uc,136,LeftWeapon.SetOwner(Instigator),否,脚本源码（行为未动态验证）,双持副武器归属 Instigator
+script,PreLevelChange/SendPlayerTo/PostTravel,(travel files),,(no SetOwner call),否,脚本源码（行为未动态验证）,旅行链文件中无任何 SetOwner 调用；Owner 转移不经 SetOwner
+script_comment_excluded,AnimalController,rebuild/Postal2Game/Classes/AnimalController.uc,121,//FPSPawn(Pawn).SetOwner(PlayerPawn);,否,注释（未计入）,仅为注释，非可执行调用
+script_comment_excluded,AnimalController,rebuild/Postal2Game/Classes/AnimalController.uc,174,//FPSPawn(Pawn).SetOwner(None);,否,注释（未计入）,仅为注释，非可执行调用
+script_declaration_excluded,Actor,native declaration,rebuild/Engine/Classes/Actor.uc,809,native(272) final function SetOwner( actor NewOwner ),否,声明（未计入）,exec 声明，对应 ELF index 272 / handler 0x82799f0
